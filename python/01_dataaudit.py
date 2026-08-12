@@ -8,7 +8,6 @@ df = pd.read_csv("data/raw/superstore.csv")
 
 print("Original shape:", df.shape)
 
-
 # ============================================
 # 2. CONVERT DATE COLUMNS
 # ============================================
@@ -23,7 +22,6 @@ df["Ship Date"] = pd.to_datetime(
     dayfirst=True
 )
 
-
 # ============================================
 # 3. CREATE SHIPPING DURATION
 # ============================================
@@ -31,7 +29,6 @@ df["Ship Date"] = pd.to_datetime(
 df["Shipping Days"] = (
     df["Ship Date"] - df["Order Date"]
 ).dt.days
-
 
 # ============================================
 # 4. CREATE TIME DIMENSIONS
@@ -48,7 +45,6 @@ df["Order Quarter"] = (
 )
 
 df["Order Weekday"] = df["Order Date"].dt.day_name()
-
 
 # ============================================
 # 5. DATA QUALITY CHECKS
@@ -70,7 +66,6 @@ print("\n===== INVALID SHIPPING DAYS =====")
 print(
     df[df["Shipping Days"] < 0]
 )
-
 
 # ============================================
 # 6. SAVE CLEANED DATASET
